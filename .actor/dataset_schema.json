@@ -1,0 +1,103 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "GitHub Repository Intelligence, Stack & Developer Leads Overview",
+      "transformation": {
+        "fields": [
+          "repoFullName",
+          "ownerType",
+          "stars",
+          "forks",
+          "openIssues",
+          "momentumScore",
+          "primaryLanguage",
+          "licenseSpdx",
+          "commercialLicenseTier",
+          "techStackSignals",
+          "latestRelease",
+          "leadsEnrichedCount",
+          "topLeadHandles",
+          "topLeadCompanies",
+          "topLeadPublicContacts",
+          "extractionEngine",
+          "repoUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "repoFullName": {
+            "label": "Repository",
+            "format": "text"
+          },
+          "ownerType": {
+            "label": "Owner Type",
+            "format": "text"
+          },
+          "stars": {
+            "label": "Stars",
+            "format": "number"
+          },
+          "forks": {
+            "label": "Forks",
+            "format": "number"
+          },
+          "openIssues": {
+            "label": "Open Issues",
+            "format": "number"
+          },
+          "momentumScore": {
+            "label": "Momentum (0-100)",
+            "format": "number"
+          },
+          "primaryLanguage": {
+            "label": "Language",
+            "format": "text"
+          },
+          "licenseSpdx": {
+            "label": "SPDX License",
+            "format": "text"
+          },
+          "commercialLicenseTier": {
+            "label": "License Risk Tier",
+            "format": "text"
+          },
+          "techStackSignals": {
+            "label": "AI / MCP / Cloud Stack",
+            "format": "array"
+          },
+          "latestRelease": {
+            "label": "Latest Release",
+            "format": "text"
+          },
+          "leadsEnrichedCount": {
+            "label": "Dev Leads",
+            "format": "number"
+          },
+          "topLeadHandles": {
+            "label": "Top Maintainers",
+            "format": "array"
+          },
+          "topLeadCompanies": {
+            "label": "Maintainer Orgs",
+            "format": "array"
+          },
+          "topLeadPublicContacts": {
+            "label": "Public Contacts / Links",
+            "format": "array"
+          },
+          "extractionEngine": {
+            "label": "Engine",
+            "format": "text"
+          },
+          "repoUrl": {
+            "label": "GitHub URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# GitHub Open-Source Repo, Tech Stack & Developer Lead Extractor
+
+Zero-browser, ultra-fast **GitHub Open-Source Intelligence (OSINT), AI/MCP Tech-Stack Fingerprinter, Commercial SPDX License Auditor, and B2B Developer Lead Extractor** engineered for AI Agents, DevTools GTM teams, VC technical diligence, and engineering recruitment workflows.
+
+## Key Capabilities
+
+- **Dual-Engine Zero-Block Resilience**: Queries GitHub REST API v3 (supporting optional `githubToken` for 5,000 req/hr enterprise batches) and **automatically falls back to zero-rate-limit GitHub HTML + raw `README` extraction** whenever shared cloud IPs hit unauthenticated API limits.
+- **0–100 Repository Momentum Velocity Score**: Quantifies developer adoption velocity from logarithmic star/fork traction, fork-to-star engineering ratio, commit freshness decay, and active release health.
+- **35+ AI, MCP & Cloud Stack Fingerprinting**: Automatically detects `Model Context Protocol (MCP)`, `OpenAI`, `Anthropic / Claude`, `Google Gemini`, `LangChain / LangGraph`, `LlamaIndex`, `PydanticAI`, `FastAPI`, `Apify / Crawlee`, `Vector DBs`, `Docker`, `Kubernetes`, and more across repository metadata and `README` manifests.
+- **Automated Commercial SPDX License Audit**: Categorizes repositories into `PERMISSIVE_COMMERCIAL_SAFE` (MIT, Apache-2.0, BSD), `WEAK_COPYLEFT_MODULE_BOUNDARY` (MPL-2.0, LGPL), `STRONG_COPYLEFT_VIRAL_RISK` (GPL, AGPL, SSPL), or `UNLICENSED_OR_CUSTOM_REVIEW`.
+- **Public B2B Maintainer & Contributor Lead Enrichment**: Extracts public organization/company affiliation, personal blog/website URL, X/Twitter handle, geographic location, hireable flag, and public profile/commit email (automatically filtering `noreply.github.com` addresses).
+- **AI-Agent & Webhook Ready Outputs**: Writes structured dataset rows plus `OSS_INTELLIGENCE_REPORT.md`, `LEAD_SUMMARY.json`, and `BILLING_TELEMETRY.json` to the Key-Value Store.
+
+## Transparent Pay-Per-Event (PPE) Pricing
+
+| Event Name | Trigger Condition | Unit Price (USD) | Price per 1,000 Units |
+| :--- | :--- | :---: | :---: |
+| `repo-intelligence-extracted` | Charged per GitHub repository extracted with momentum score, SPDX license audit & AI/MCP stack fingerprint | `$0.0040` | `$4.00 / 1,000 repos` |
+| `developer-lead-enriched` | Charged only when a public maintainer/contributor profile yields actionable B2B metadata (company, website, social, location, or public email) | `$0.0030` | `$3.00 / 1,000 leads` |
+
+Built-in budget protection automatically honors Apify `maxTotalChargeUsd` caps per run.
+
+## Quick Input Example
+
+```json
+{
+  "repositories": [
+    "https://github.com/modelcontextprotocol/python-sdk",
+    "https://github.com/apify/apify-sdk-python",
+    "https://github.com/pydantic/pydantic-ai"
+  ],
+  "searchQueries": [],
+  "extractDeveloperLeads": true,
+  "maxContributorsPerRepo": 3,
+  "detectTechStack": true,
+  "auditCommercialLicense": true
+}
+```
+
+## Responsible Public Data Notice
+
+This Actor accesses strictly publicly visible GitHub repository metadata and public developer profile fields intentionally published by open-source maintainers, automatically excluding `noreply` placeholder addresses.

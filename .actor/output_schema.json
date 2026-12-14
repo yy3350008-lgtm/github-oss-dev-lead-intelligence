@@ -1,0 +1,26 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GitHub Open-Source Repo, Tech Stack & Developer Lead Extractor Output",
+  "properties": {
+    "items": {
+      "type": "string",
+      "title": "Repository Intelligence & B2B Developer Leads Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "ossIntelligenceReport": {
+      "type": "string",
+      "title": "Executive OSS & Developer Lead Digest (OSS_INTELLIGENCE_REPORT.md)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/OSS_INTELLIGENCE_REPORT.md"
+    },
+    "leadSummary": {
+      "type": "string",
+      "title": "Structured B2B Developer Leads & Stack Matrix (LEAD_SUMMARY.json)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/LEAD_SUMMARY.json"
+    },
+    "billingTelemetry": {
+      "type": "string",
+      "title": "Pay-Per-Event Billing & Unit Telemetry (BILLING_TELEMETRY.json)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/BILLING_TELEMETRY.json"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "repo-intelligence-extracted": {
+    "eventTitle": "GitHub Repository Intelligence, Tech Stack & License Audited",
+    "eventDescription": "Charged per GitHub repository extracted with star/fork/issue telemetry, 0-100 momentum velocity score, SPDX commercial license risk classification, and 35+ AI/MCP/Cloud stack signals ($4.00 per 1,000 repositories).",
+    "eventPriceUsd": 0.004
+  },
+  "developer-lead-enriched": {
+    "eventTitle": "Qualified Public Maintainer / Contributor B2B Lead Profile Enriched",
+    "eventDescription": "Value-based B2B intelligence event charged per public maintainer or top contributor enriched with organization/company, website/blog, social handle, location, hireable signal, or public contact ($3.00 per 1,000 developer leads).",
+    "eventPriceUsd": 0.003
+  }
+}

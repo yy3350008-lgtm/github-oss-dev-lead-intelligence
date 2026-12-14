@@ -1,0 +1,72 @@
+{
+  "title": "GitHub Open-Source Repo, Tech Stack & Developer Lead Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "repositories": {
+      "title": "GitHub Repositories (URLs or owner/repo)",
+      "type": "array",
+      "description": "List of GitHub repository URLs (https://github.com/owner/repo) or owner/repo slugs to analyze.",
+      "editor": "stringList",
+      "default": [
+        "https://github.com/modelcontextprotocol/python-sdk",
+        "https://github.com/apify/apify-sdk-python",
+        "https://github.com/pydantic/pydantic-ai"
+      ],
+      "prefill": [
+        "https://github.com/modelcontextprotocol/python-sdk",
+        "https://github.com/apify/apify-sdk-python",
+        "https://github.com/pydantic/pydantic-ai"
+      ]
+    },
+    "searchQueries": {
+      "title": "GitHub Discovery Search Queries (Optional)",
+      "type": "array",
+      "description": "Optional GitHub repository search queries (e.g. 'topic:mcp language:Python stars:>300') to automatically discover trending open-source projects.",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxReposPerQuery": {
+      "title": "Max Repositories per Search Query",
+      "type": "integer",
+      "description": "Maximum number of top-starred repositories to pull for each searchQuery.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "extractDeveloperLeads": {
+      "title": "Enrich Maintainer & Top Contributor B2B Profiles",
+      "type": "boolean",
+      "description": "Fetch public profile & commit metadata (company, blog/website, X/Twitter, location, hireable status, public email) for top repository contributors.",
+      "default": true
+    },
+    "maxContributorsPerRepo": {
+      "title": "Max Developer Leads per Repository",
+      "type": "integer",
+      "description": "Maximum top maintainers/contributors to enrich per repository.",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 15
+    },
+    "detectTechStack": {
+      "title": "Fingerprint AI, MCP, Cloud & Framework Stack",
+      "type": "boolean",
+      "description": "Inspect repository topics, languages, and README for 35+ AI Agent, MCP, LLM, Vector DB, Cloud, and DevOps stack signals.",
+      "default": true
+    },
+    "auditCommercialLicense": {
+      "title": "Audit Commercial License Compliance",
+      "type": "boolean",
+      "description": "Classify SPDX license into PERMISSIVE_COMMERCIAL, WEAK_COPYLEFT, STRONG_COPYLEFT, or UNLICENSED_PROPRIETARY_RISK.",
+      "default": true
+    },
+    "githubToken": {
+      "title": "Optional GitHub Personal Access Token (5,000 req/hr)",
+      "type": "string",
+      "description": "Optional GitHub PAT for large enterprise batch runs. Leave empty for zero-config public REST + HTML fallback extraction.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": []
+}

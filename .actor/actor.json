@@ -1,0 +1,24 @@
+{
+  "actorSpecification": 1,
+  "name": "github-oss-dev-lead-intelligence",
+  "title": "GitHub Open-Source Repo, Tech Stack & Developer Lead Extractor",
+  "description": "Zero-browser GitHub open-source repository intelligence, AI/MCP tech-stack fingerprinter, commercial SPDX license auditor, momentum scorer, and public B2B maintainer/contributor developer lead extractor with resilient REST API + HTML fallback.",
+  "version": "0.0",
+  "buildTag": "latest",
+  "categories": [
+    "LEAD_GENERATION",
+    "DEVELOPER_TOOLS",
+    "AI",
+    "OPEN_SOURCE"
+  ],
+  "minMemoryMbytes": 128,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
