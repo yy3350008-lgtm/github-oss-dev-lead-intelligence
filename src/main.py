@@ -395,39 +395,62 @@ async def extract_single_repo(
         if f" - {slug}" in description:
             description = description.split(f" - {slug}")[0].strip()
 
-        star_el = soup.select_one(f'a[href="/{slug}/stargazers"]')
-        fork_el = soup.select_one(f'a[href="/{slug}/forks"]')
-        issue_el = soup.select_one(f'a[href="/{slug}/issues"] span[id*="issues-repo-tab-count"], a[href="/{slug}/issues"]')
-        stars = parse_compact_int(star_el.get_text(" ", strip=True)) if star_el else 0
-        forks = parse_compact_int(fork_el.get_text(" ", strip=True)) if fork_el else 0
-        open_issues = parse_compact_int(issue_el.get_text(" ", strip=True)) if issue_el else 0
-        watchers = 0
+        page_txt = soup.get_text(" ", strip=True)
+        m_stars = re.search(r"\b([0-9.,]+[km]?)\s+stars\b", page_txt, re.I) or re.search(r"\bStar\s+([0-9.,]+[km]?)\b", page_txt)
+        m_forks = re.search(r"\b([0-9.,]+[km]?)\s+forks\b", page_txt, re.I) or re.search(r"\bFork\s+([0-9.,]+[km]?)\b", page_txt)
+        m_watch = re.search(r"\b([0-9.,]+[km]?)\s+watching\b", page_txt, re.I)
+        m_issue = re.search(r"\bIssues\s+([0-9.,]+[km]?)\b", page_txt)
 
-        topics = [t.get_text(strip=True) for t in soup.select('a[href^="/topics/"]') if t.get_text(strip=True)][:12]
-        lang_spans = [sp.get_text(strip=True) for sp in soup.select('a[href*="search?l="] span.color-fg-default')]
+        star_el = soup.select_one('a[href$="/stargazers"], #repo-stars-counter-star')
+        fork_el = soup.select_one('a[href$="/forks"], #repo-network-counter')
+        stars = parse_compact_int(m_stars.group(1)) if m_stars else (parse_compact_int(star_el.get_text(" ", strip=True)) if star_el else 0)
+        forks = parse_compact_int(m_forks.group(1)) if m_forks else (parse_compact_int(fork_el.get_text(" ", strip=True)) if fork_el else 0)
+        watchers = parse_compact_int(m_watch.group(1)) if m_watch else 0
+        open_issues = parse_compact_int(m_issue.group(1)) if m_issue else 0
+
+        topics = list(dict.fromkeys([t.get_text(strip=True) for t in soup.select('a[href^="/topics/"]') if t.get_text(strip=True)]))[:12]
+        lang_spans = [sp.get_text(strip=True) for sp in soup.select('a[href*="search?l="] span.color-fg-default, li.d-inline span.color-fg-default.text-bold')]
         primary_lang = lang_spans[0] if lang_spans else None
         for idx, lg_name in enumerate(lang_spans[:5]):
             languages[lg_name] = max(10, 100 - idx * 20)
 
         lic_el = soup.find(lambda tag: tag.name == "a" and " license" in tag.get_text(" ", strip=True).lower())
-        license_spdx = lic_el.get_text(" ", strip=True).replace("license", "").strip().upper() if lic_el else "UNKNOWN"
-        rel_el = soup.select_one(f'a[href*="/{slug}/releases/tag/"]')
+        license_spdx = lic_el.get_text(" ", strip=True).lower().replace("license", "").strip().upper() if lic_el else "UNKNOWN"
+        rel_el = soup.select_one('a[href*="/releases/tag/"]')
         latest_release = rel_el.get_text(" ", strip=True).split()[0] if rel_el else None
         pushed_el = soup.select_one("relative-time[datetime]")
         pushed_at = pushed_el.get("datetime") if pushed_el else None
         created_at = None
         default_branch = "main"
-        homepage = None
+        hp_el = soup.select_one('a[rel~="nofollow"][href^="http"]:not([href*="github.com"])')
+        homepage = hp_el.get("href") if hp_el else None
         owner_type = "Organization"
 
         if extract_leads and max_contributors > 0:
-            contributors_raw.append((owner, 1))
+            # Pull recent human commit authors from /commits HTML when REST API is rate-limited
+            try:
+                r_ch = await client.get(
+                    f"{repo_url}/commits",
+                    headers={"User-Agent": "Mozilla/5.0 (compatible; GitHubOSSLeadExtractor/1.0)"},
+                    timeout=12.0,
+                )
+                if r_ch.status_code == 200:
+                    for m_au in re.finditer(r'commits\?author=([A-Za-z0-9-]+)', r_ch.text):
+                        au = m_au.group(1)
+                        if au and "bot" not in au.lower() and all(x[0].lower() != au.lower() for x in contributors_raw):
+                            contributors_raw.append((au, 1))
+                            if len(contributors_raw) >= max_contributors:
+                                break
+            except Exception:
+                pass
             for a_user in soup.select('a[data-hovercard-type="user"]'):
+                if len(contributors_raw) >= max_contributors:
+                    break
                 href = (a_user.get("href") or "").strip("/")
                 if href and "/" not in href and not href.endswith("[bot]") and all(x[0].lower() != href.lower() for x in contributors_raw):
                     contributors_raw.append((href, 1))
-                    if len(contributors_raw) >= max_contributors:
-                        break
+            if not contributors_raw:
+                contributors_raw.append((owner, 1))
 
     readme_text = await fetch_readme_snippet(client, slug, default_branch=default_branch)
     tech_stack = detect_tech_stack(f"{description}\n{readme_text}", primary_lang, topics) if do_stack else []
