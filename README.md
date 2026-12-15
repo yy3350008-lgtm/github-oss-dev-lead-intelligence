@@ -40,3 +40,43 @@ Built-in budget protection automatically honors Apify `maxTotalChargeUsd` caps p
 ## Responsible Public Data Notice
 
 This Actor accesses strictly publicly visible GitHub repository metadata and public developer profile fields intentionally published by open-source maintainers, automatically excluding `noreply` placeholder addresses.
+
+## Quick Start: API & MCP Agent Integration
+
+### 1. Call via Python (`apify-client`)
+```python
+from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_API_TOKEN")
+run = client.actor("ponderable_zeitgeist/github-oss-dev-lead-intelligence").call(run_input={
+  "repositories": [
+    "modelcontextprotocol/servers",
+    "apify/apify-sdk-python"
+  ],
+  "enrichMaintainers": true,
+  "maxContributorsPerRepo": 5
+})
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item)
+```
+
+### 2. Connect directly to Claude Desktop, Cursor, or Windsurf via Apify MCP
+Every input field is strictly typed for zero-hallucination AI Agent tool calling via `https://mcp.apify.com`:
+```json
+{
+  "mcpServers": {
+    "apify-github-oss-dev-lead-intelligence": {
+      "url": "https://mcp.apify.com/sse?actors=ponderable_zeitgeist/github-oss-dev-lead-intelligence",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### 3. Scheduled Automation & Custom Enterprise Pipelines
+- **n8n / Make / Zapier Webhooks**: Pair with Apify Schedules to push structured JSON alerts directly into Slack, HubSpot, Salesforce, Clay, or Airtable.
+- **Search Tags**: GitHub repository scraper, developer & maintainer B2B lead extractor, open-source SPDX commercial license auditor, AI & MCP tech-stack intelligence API.
+
