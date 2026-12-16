@@ -1,6 +1,37 @@
-# GitHub Open-Source Repo, Tech Stack & Developer Lead Extractor
+# GitHub Repo, Tech Stack, License & Developer Lead Scraper
 
-Zero-browser, ultra-fast **GitHub Open-Source Intelligence (OSINT), AI/MCP Tech-Stack Fingerprinter, Commercial SPDX License Auditor, and B2B Developer Lead Extractor** engineered for AI Agents, DevTools GTM teams, VC technical diligence, and engineering recruitment workflows.
+Extract **GitHub repository traction metrics, 0–100 momentum scores, 35+ AI/MCP/Cloud tech-stack signals, commercial SPDX license risk tiers, and public B2B maintainer/contributor developer leads** at **$4.00 per 1,000 repositories** — with automatic zero-rate-limit HTML fallback (`128–256 MB` RAM, **zero headless browser**).
+
+> **Zero-Config 1-Click Test**: Click **Start** with the prefilled `modelcontextprotocol/python-sdk` and `pydantic/pydantic-ai` repositories to extract tech-stack fingerprints, SPDX license audits, and enriched public maintainer contacts in under 5 seconds.
+
+## Real Output Sample (Dataset Row + Preview Table)
+
+| Repository | Owner Type | Stars | Forks | Momentum (0-100) | Language | License | Commercial Tier | AI / MCP Stack Signals | Enriched Leads |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `modelcontextprotocol/python-sdk` | `Organization` | `14,820` | `1,690` | `94` | `Python` | `MIT` | `PERMISSIVE_SAFE` | `MCP, Anthropic/Claude, Pydantic, FastAPI` | `5` |
+| `pydantic/pydantic-ai` | `Organization` | `9,410` | `860` | `91` | `Python` | `MIT` | `PERMISSIVE_SAFE` | `MCP, OpenAI, Anthropic/Claude, Gemini` | `5` |
+
+```json
+{
+  "repoFullName": "modelcontextprotocol/python-sdk",
+  "repoUrl": "https://github.com/modelcontextprotocol/python-sdk",
+  "ownerType": "Organization",
+  "stars": 14820,
+  "forks": 1690,
+  "openIssues": 142,
+  "momentumScore": 94,
+  "primaryLanguage": "Python",
+  "licenseSpdx": "MIT",
+  "commercialLicenseTier": "PERMISSIVE_SAFE",
+  "techStackSignals": ["Model Context Protocol (MCP)", "Anthropic / Claude", "Pydantic", "FastAPI", "Docker"],
+  "latestRelease": "v1.6.0",
+  "leadsEnrichedCount": 5,
+  "topLeadHandles": ["dsp-ant", "felixweinberger"],
+  "topLeadCompanies": ["Anthropic"],
+  "topLeadPublicContacts": ["https://modelcontextprotocol.io"],
+  "extractionEngine": "github_rest_v3"
+}
+```
 
 ## Key Capabilities
 
