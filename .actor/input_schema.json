@@ -32,7 +32,8 @@
       "description": "Maximum number of top-starred repositories to pull for each searchQuery.",
       "default": 5,
       "minimum": 1,
-      "maximum": 50
+      "maximum": 50,
+      "prefill": 10
     },
     "extractDeveloperLeads": {
       "title": "Enrich Maintainer & Top Contributor B2B Profiles",
@@ -46,7 +47,8 @@
       "description": "Maximum top maintainers/contributors to enrich per repository.",
       "default": 3,
       "minimum": 0,
-      "maximum": 15
+      "maximum": 15,
+      "prefill": 3
     },
     "detectTechStack": {
       "title": "Fingerprint AI, MCP, Cloud & Framework Stack",

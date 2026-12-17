@@ -2,6 +2,8 @@
 
 Extract **GitHub repository traction metrics, 0–100 momentum scores, 35+ AI/MCP/Cloud tech-stack signals, commercial SPDX license risk tiers, and public B2B maintainer/contributor developer leads** at **$4.00 per 1,000 repositories** — with automatic zero-rate-limit HTML fallback (`128–256 MB` RAM, **zero headless browser**).
 
+> **Free Tier Calculator**: Apify's **$5.00/mo free Starter credit** covers **1,250 GitHub repositories/month** with 0–100 momentum scores, SPDX commercial license risk tiers, and maintainer leads (the prefilled 1-Click test costs **~$0.015**).
+
 > **Zero-Config 1-Click Test**: Click **Start** with the prefilled `modelcontextprotocol/python-sdk` and `pydantic/pydantic-ai` repositories to extract tech-stack fingerprints, SPDX license audits, and enriched public maintainer contacts in under 5 seconds.
 
 ## Real Output Sample (Dataset Row + Preview Table)
@@ -84,7 +86,7 @@ run = client.actor("ponderable_zeitgeist/github-oss-dev-lead-intelligence").call
     "modelcontextprotocol/servers",
     "apify/apify-sdk-python"
   ],
-  "enrichMaintainers": true,
+  "extractDeveloperLeads": True,
   "maxContributorsPerRepo": 5
 })
 
@@ -105,6 +107,11 @@ Every input field is strictly typed for zero-hallucination AI Agent tool calling
     }
   }
 }
+```
+
+Or add in 1 command via **Claude Code CLI**:
+```bash
+claude mcp add --transport sse apify-github-oss-dev-lead-intelligence "https://mcp.apify.com/sse?actors=ponderable_zeitgeist/github-oss-dev-lead-intelligence" --header "Authorization: Bearer YOUR_APIFY_API_TOKEN"
 ```
 
 ### 3. Scheduled Automation & Custom Enterprise Pipelines
