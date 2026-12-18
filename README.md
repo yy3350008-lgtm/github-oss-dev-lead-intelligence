@@ -1,4 +1,4 @@
-# GitHub Repo, Tech Stack, License & Developer Lead Scraper
+# GitHub Repo, Tech Stack, License & Dev Lead Scraper
 
 Extract **GitHub repository traction metrics, 0–100 momentum scores, 35+ AI/MCP/Cloud tech-stack signals, commercial SPDX license risk tiers, and public B2B maintainer/contributor developer leads** at **$4.00 per 1,000 repositories** — with automatic zero-rate-limit HTML fallback (`128–256 MB` RAM, **zero headless browser**).
 

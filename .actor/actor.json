@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "github-oss-dev-lead-intelligence",
-  "title": "GitHub Repo, Tech Stack, License & Developer Lead Scraper",
-  "description": "Extract GitHub repo growth metrics, AI/MCP tech-stack signals, SPDX commercial license risks, 0-100 momentum scores & public B2B maintainer developer leads ($4/1K, zero browser).",
+  "title": "GitHub Repo, Tech Stack, License & Dev Lead Scraper",
+  "description": "Extract GitHub repository momentum scores (0-100), 35+ AI/MCP/Cloud stack signals, SPDX commercial license risk tiers & public B2B maintainer developer leads ($4.00/1K repos + $3.00/1K leads) with zero-rate-limit HTML fallback.",
   "version": "0.0",
   "buildTag": "latest",
   "categories": [
